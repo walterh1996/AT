@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alyssa's Bloody Vagina Calendar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Alyssa's Bloody Vagina Calendar</p>
+          <h1>Countdowns to the next period day.</h1>
+        </div>
+        <div class="hero-card">
+          <div class="hero-badge" id="hero-badge">Signed in</div>
+          <div class="hero-identity">
+            <div class="hero-name" id="hero-name">Alyssa</div>
+            <img
+              class="hero-photo"
+              id="hero-photo"
+              src="alyssa.jpeg"
+              alt="Alyssa"
+            />
+          </div>
+          <p class="hero-meta" id="hero-meta">Period start not set yet.</p>
+          <p class="hero-poem" id="daily-poem">Sign in to see a daily poem.</p>
+        </div>
+      </header>
+
+      <section class="panel panel-hidden" id="settings-panel" aria-hidden="true">
+        <div class="panel-header">
+          <h2>Settings</h2>
+          <p>Update Alyssa's period start day and cycle.</p>
+        </div>
+        <form id="profile-form" class="profile-form">
+          <label>
+            Name
+            <input id="name-input" type="text" placeholder="Alyssa" autocomplete="given-name" />
+          </label>
+          <label>
+            Period start date
+            <input id="date-input" type="date" />
+          </label>
+          <label>
+            Cycle length (days)
+            <input id="cycle-input" type="number" min="20" max="40" step="1" value="28" />
+          </label>
+          <button type="submit" class="btn primary">Save Changes</button>
+          <button type="button" id="signout" class="btn ghost">Sign Out</button>
+        </form>
+      </section>
+
+      <section class="panel calendar-panel">
+        <div class="calendar-header">
+          <div>
+            <h2 id="month-label">Month</h2>
+            <p class="muted" id="calendar-status">Set a period date to see countdowns.</p>
+          </div>
+          <div class="calendar-actions">
+            <button class="btn ghost" id="prev-month">Prev</button>
+            <button class="btn ghost" id="today">Today</button>
+            <button class="btn ghost" id="next-month">Next</button>
+          </div>
+        </div>
+        <div class="weekdays" aria-hidden="true">
+          <span>Sun</span>
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+          <span>Sat</span>
+        </div>
+        <div id="calendar" class="calendar" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="signin-modal" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+      <div class="modal">
+        <div class="panel-header">
+          <h2 id="signin-title">Welcome Back, Alyssa</h2>
+          <p>Sign in and set the period start date to unlock the calendar.</p>
+        </div>
+        <form id="signin-form" class="profile-form">
+          <label>
+            Name
+            <input id="signin-name" type="text" placeholder="Alyssa" autocomplete="given-name" />
+          </label>
+          <label>
+            Period start date
+            <input id="signin-date" type="date" required />
+          </label>
+          <label>
+            Cycle length (days)
+            <input id="signin-cycle" type="number" min="20" max="40" step="1" value="28" />
+          </label>
+          <p class="form-error" id="signin-error" aria-live="polite"></p>
+          <button type="submit" class="btn primary">Sign In & Save</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="snake.js"></script>
+  </body>
+</html>
